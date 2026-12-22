@@ -20,6 +20,7 @@ with sync_playwright() as p:
     def action(name):
         page.locator(f'[data-action="{name}"]').first.click()
     def save():
+        assert page.evaluate("new Set([...document.querySelectorAll('[id]')].map(e=>e.id)).size === document.querySelectorAll('[id]').length"), "Duplicate DOM IDs"
         page.locator("#edit-form [type=submit]").click()
         expect(page.locator("#dialog")).not_to_be_visible(timeout=15000)
     nav("customers")

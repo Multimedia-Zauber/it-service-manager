@@ -44,7 +44,7 @@ function showAuth(){
 function render(){
  if(!state)return;themeApply();$('navigation').innerHTML=pages.map(([k,i])=>'<button class="nav-btn" type="button" data-page="'+k+'"'+(active===k||active==='detail'&&k==='orders'?' aria-current="page"':'')+'><span class="nav-icon" aria-hidden="true">'+i+'</span>'+tx(k)+'</button>').join('');
  $('breadcrumb').textContent='IT Service Manager / '+t(active==='detail'?'orders':active);
- $('heading').textContent=active==='detail'?C.number(find(state.orders,selectedOrder)):t(active);$('description').textContent=t(active==='detail'?'ordersDesc':active+'Desc');
+ $('heading').textContent=active==='detail'?C.number(find(state.orders,selectedOrder)):t(active);$('page-description').textContent=t(active==='detail'?'ordersDesc':active+'Desc');
  const actions={customers:['addCustomer','new-customer'],devices:['addDevice','new-device'],orders:['addOrder','new-order'],detail:['back','go-orders']},a=actions[active];$('primary-action').innerHTML=a?button(a[0],a[1],'','primary'):'';
  $('view').innerHTML=({overview,customers,devices,orders,detail,data})[active]();if(['customers','devices','orders'].includes(active))renderRows();
 }
