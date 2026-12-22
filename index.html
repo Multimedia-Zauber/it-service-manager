@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="IT Service Manager – lokale verschlüsselte Reparaturaufträge und Serviceberichte.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' data: file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>IT Service Manager</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="core.js"></script>
+<script defer src="vault.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<section id="auth" class="auth">
+  <div class="auth-card"><div class="brand"><div class="mark" aria-hidden="true">IT</div><div><strong>IT Service Manager</strong><small>Multimedia Zauber</small></div></div><div id="auth-content"></div></div>
+</section>
+<div id="shell" class="shell" hidden>
+  <aside class="sidebar">
+    <div class="brand"><div class="mark" aria-hidden="true">IT</div><div><strong>IT Service Manager</strong><small>Multimedia Zauber</small></div></div>
+    <nav id="navigation" aria-label="Navigation"></nav>
+    <div class="sidebar-bottom"><span class="local-dot"></span><span data-i18n="local">Lokal verschlüsselt</span><span>v1.0.0</span></div>
+  </aside>
+  <main id="main" tabindex="-1">
+    <header class="topbar"><span id="breadcrumb"></span><div class="settings"><label class="sr-only" for="lang">Sprache / Language</label><select id="lang"><option value="de">DE</option><option value="en">EN</option></select><button type="button" id="theme"></button><button type="button" data-action="lock" data-i18n="lock">Sperren</button></div></header>
+    <div class="workspace">
+      <div class="hero"><div><h1 id="heading"></h1><p id="page-description"></p></div><div id="primary-action"></div></div>
+      <section id="view"></section>
+      <footer><span data-i18n="privacy">Kundendaten werden ausschliesslich lokal verarbeitet.</span><a href="https://github.com/Multimedia-Zauber/it-service-manager" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer>
+    </div>
+  </main>
+</div>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<input type="file" id="backup-file" accept=".json,application/json" hidden>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="print-area" hidden></div>
+<noscript>JavaScript muss aktiviert sein. / JavaScript is required.</noscript>
+</body>
+</html>
